@@ -1,0 +1,21 @@
+/* Imperial Campus — layered reading experience */
+:root{--campus-progress:0}
+.campus-reading-line{position:fixed;inset:0 auto auto 0;height:2px;width:calc(var(--campus-progress)*1%);background:linear-gradient(90deg,#9b5368,#c6a66e,#e5d7b4);z-index:1000;box-shadow:0 1px 8px #9b536833;pointer-events:none}
+.campus-season{position:fixed;z-index:45;left:clamp(12px,2vw,28px);bottom:clamp(14px,2vw,28px);width:min(290px,calc(100vw - 24px));font-family:var(--serif);color:#514044}
+.campus-season-toggle{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 15px;background:#fffaf1ed;border:1px solid #bba47b;box-shadow:0 12px 35px #4b2f2518;backdrop-filter:blur(12px);cursor:pointer}
+.campus-season-seal{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid #b99b67;border-radius:50%;color:#8b4b5d;font-size:19px}
+.campus-season-copy{display:grid;line-height:1.45;flex:1}.campus-season-copy small{font:9px var(--latin);letter-spacing:.15em;color:#9a8061}.campus-season-copy strong{font-size:12px;font-weight:500;letter-spacing:.12em}.campus-season-chevron{color:#9b7e5b;transition:transform .25s}
+.campus-season-toggle[aria-expanded=true] .campus-season-chevron{transform:rotate(180deg)}
+.campus-season-panel{padding:16px 18px 18px;background:#fffaf1f2;border:1px solid #bba47b;border-top:0;box-shadow:0 12px 35px #4b2f2518;backdrop-filter:blur(12px)}
+.campus-season-panel[hidden]{display:none}.campus-season-panel p{font-size:11px;line-height:2;margin:0 0 12px}.campus-season-panel .season-date{font:11px var(--latin);letter-spacing:.12em;color:#977c5c}.campus-season-links{display:flex;flex-wrap:wrap;gap:8px}.campus-season-links a{font-size:10px;color:#85475a;text-underline-offset:4px}
+.campus-backtop{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:44;width:43px;height:43px;border:1px solid #bba47b;background:#fffaf1e8;color:#7f4657;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 25px #4b2f2515;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.campus-backtop.is-visible{opacity:1;visibility:visible;transform:none}.campus-backtop span{font:20px var(--latin)}
+.hero-grand .hero-visual{transform:translateY(calc(var(--hero-depth,0)*-1px));transition:transform .15s linear;will-change:transform}
+.hero-grand .visual-mat{box-shadow:0 18px 55px #63433b12}
+.hero-grand .visual-mat:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 34%,#fff8e41a 49%,transparent 64%);mix-blend-mode:screen}
+.hero-grand .hero-visual{position:relative}
+.hero-grand .hero-visual:before{content:"";position:absolute;inset:-12px;z-index:-1;border:1px solid #b59a6838;transform:rotate(1.2deg)}
+.campus-section-marker{position:absolute;right:5.5%;top:2.3rem;font:10px var(--latin);letter-spacing:.2em;color:#a58c69;writing-mode:vertical-rl}
+@media(max-width:760px){.campus-season{width:min(255px,calc(100vw - 72px));bottom:12px;left:12px}.campus-season-toggle{padding:9px 11px;gap:9px}.campus-season-seal{width:31px;height:31px;flex-basis:31px;font-size:16px}.campus-season-copy strong{font-size:10px}.campus-season-copy small{font-size:8px}.campus-season-panel{padding:12px}.campus-backtop{right:12px;bottom:12px;width:38px;height:38px}}
+@media(prefers-reduced-motion:reduce){.hero-grand .hero-visual{transform:none!important;transition:none}.campus-backtop,.campus-season-chevron{transition:none}}
+@media print{.campus-reading-line,.campus-season,.campus-backtop{display:none!important}}
